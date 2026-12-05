@@ -55,7 +55,7 @@ export default function Home() {
       </section>
 
       {/* links */}
-      <section className="appear stagger-7">
+      <section className="appear stagger-8">
         <div className="flex flex-wrap gap-2">
           <Linker href="https://twitter.com/theakhileshw">Twitter</Linker>
           <Linker href="https://farcaster.xyz/akhileshw">Farcaster</Linker>
