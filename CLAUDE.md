@@ -12,7 +12,7 @@ npm run lint      # ESLint
 
 ## Architecture
 
-**Next.js 14 App Router** personal website with TypeScript and Tailwind CSS.
+**Next.js 16 App Router** personal website with TypeScript and Tailwind CSS.
 
 ### Content System
 - Blog posts are MDX files in `content/posts/` with YAML frontmatter (title, date, author, description, readingTime, optional cross-post links: substack, medium, paragraph, other)

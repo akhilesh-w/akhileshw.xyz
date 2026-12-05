@@ -9,8 +9,11 @@ import rehypeKatex from "rehype-katex";
 import rehypeHighlight from "rehype-highlight";
 import { siteConfig } from "@/utils/site";
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const post = await getPostBySlug(params.slug);
+type PostPageProps = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
   const { title, description } = post.frontmatter;
   const safeDescription = typeof description === "string" ? description : undefined;
 
@@ -21,7 +24,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       title,
       description: safeDescription,
       type: "article",
-      url: `${siteConfig.url}/blog/${params.slug}`,
+      url: `${siteConfig.url}/blog/${slug}`,
       images: [{ url: siteConfig.ogImage, alt: title }],
     },
     twitter: {
@@ -40,11 +43,12 @@ export async function generateStaticParams() {
   }));
 }
 
-export default async function Post({ params }: { params: { slug: string } }) {
-  const post = await getPostBySlug(params.slug);
+export default async function Post({ params }: PostPageProps) {
+  const { slug } = await params;
+  const post = await getPostBySlug(slug);
 
   return (
-    <BlogLayout frontmatter={post.frontmatter as any} slug={params.slug}>
+    <BlogLayout frontmatter={post.frontmatter as any} slug={slug}>
       <MDXRemote
         source={post.content}
         components={components}
