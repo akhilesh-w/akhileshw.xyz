@@ -17,7 +17,7 @@ export default function GuestbookForm() {
         const formData = new FormData(e.currentTarget);
         const result = await signGuestbook(formData);
 
-        if (result.error) {
+        if ("error" in result) {
             setError(result.error);
         } else {
             // Clear the form
@@ -38,6 +38,11 @@ export default function GuestbookForm() {
                     {error ?? successMessage}
                 </p>
             )}
+            {/* Honeypot: hidden from people and assistive tech; bots that fill it are silently ignored. */}
+            <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                <label htmlFor="guestbook-website">Website</label>
+                <input id="guestbook-website" type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+            </div>
             <div className="space-y-2">
                 <label htmlFor="guestbook-name" className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
                     Name
@@ -48,6 +53,7 @@ export default function GuestbookForm() {
                     name="name"
                     placeholder="Your name"
                     autoComplete="name"
+                    maxLength={50}
                     className="w-full px-4 py-2 rounded-lg bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-neutral-600 dark:focus-visible:ring-offset-gray-900 transition-all text-sm text-neutral-800 dark:text-neutral-200"
                     required
                 />
@@ -61,6 +67,7 @@ export default function GuestbookForm() {
                     name="message"
                     placeholder="Your message"
                     rows={3}
+                    maxLength={500}
                     className="w-full px-4 py-2 rounded-lg bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-neutral-600 dark:focus-visible:ring-offset-gray-900 transition-all text-sm resize-none text-neutral-800 dark:text-neutral-200"
                     required
                 />
